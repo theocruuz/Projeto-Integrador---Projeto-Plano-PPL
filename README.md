@@ -54,18 +54,18 @@ Carro andando de forma independente via Bluetooth.
 ### Concluído
 
 - [X] Definição da arquitetura geral
-- [ ] Projeto mecânico inicial
+- [X] Projeto mecânico inicial
 - [ ] Diagrama elétrico inicial
 - [ ] Comunicação com o sistema da organização
 - [X] Controle dos motores em bancada
 - [X] Integração eletroeletrônica
 - [X] Teste do veículo em movimento
-- [ ] Integração da câmera
+- [X] Integração da câmera
 - [ ] Outros: ____________________
 
 ### Em desenvolvimento
 
-Otimização do carro.
+Comunicação com o sistema da organização
 
 ---
 
@@ -110,6 +110,9 @@ docs/
 ESP 32
 Ponte H
 Baterias.
+Chassi.
+Celular.
+
 
 ---
 
