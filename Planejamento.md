@@ -50,4 +50,39 @@
 
 - Otimização do carro
 
-# Em andamento
+# Concluído
+
+## Semana 7 - 28/10/2026 a 04/11/2026
+
+- Integrar a carcaça do carro
+- Consertar o código pra o carro andar corretamente
+
+## Semana 8 - 05/11/2026 a 12/11/2026
+
+- Testar novamente o carro com o código novo
+
+# Concluído
+
+## Semana 9 - 13/11/2026 a 20/11/2026
+
+- Estudar o MQTT
+
+# Concluído
+
+## Semana 10 - 21/11/2026 a 28/11/2026
+
+- Compilar o código MQTT no ESP 32
+- Idealização da câmera
+
+# Concluído
+
+## Semana 11 - 29/11/2026 a 06/12/2026
+
+- Embarque da câmera
+
+# Concluído
+
+## Semana 12 - 07/12/2026 a 14/12/2026
+
+- Testar a comunicação com o volante
+- Utilizar a comunicação sa organização
