@@ -56,7 +56,7 @@ Carro andando de forma independente via Bluetooth.
 - [X] Definição da arquitetura geral
 - [X] Projeto mecânico inicial
 - [ ] Diagrama elétrico inicial
-- [ ] Comunicação com o sistema da organização
+- [X] Comunicação com o sistema da organização
 - [X] Controle dos motores em bancada
 - [X] Integração eletroeletrônica
 - [X] Teste do veículo em movimento
