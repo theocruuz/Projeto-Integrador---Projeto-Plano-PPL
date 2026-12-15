@@ -80,9 +80,16 @@
 
 - Embarque da câmera
 
-# Concluído
-
 ## Semana 12 - 07/12/2026 a 14/12/2026
 
 - Testar a comunicação com o volante
-- Utilizar a comunicação sa organização
+- Utilizar a comunicação da organização
+
+# Concluído
+
+## Semana 13 - 15/12/2026 a 18/12/2026
+
+- Treino Final
+- Competição
+
+# Em andamento
