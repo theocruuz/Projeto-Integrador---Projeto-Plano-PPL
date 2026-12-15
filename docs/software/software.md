@@ -1,4 +1,4 @@
-## Código feito ussndo o ArduinoIDE
+## Código feito usando o ArduinoIDE
 ```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
