@@ -55,7 +55,7 @@ Carro andando de forma independente via Bluetooth.
 
 - [X] Definição da arquitetura geral
 - [X] Projeto mecânico inicial
-- [ ] Diagrama elétrico inicial
+- [X] Diagrama elétrico inicial
 - [X] Comunicação com o sistema da organização
 - [X] Controle dos motores em bancada
 - [X] Integração eletroeletrônica
@@ -65,8 +65,7 @@ Carro andando de forma independente via Bluetooth.
 
 ### Em desenvolvimento
 
-Comunicação com o sistema da organização
-
+Treino Final
 ---
 
 ## 5. Planejamento
@@ -118,9 +117,11 @@ Celular.
 
 ## 8. Comunicação com a organização
 
+Via WI-FI com um volante de console disponibilizado pela organização
+
 ## 9. Testes realizados
 
-Registrar os testes relevantes do projeto. Para registros mais detalhados, utilizar `docs/testes/`.
+ `docs/testes/`.
 
 | Data | Teste | Resultado | Próxima ação |
 |---|---|---|---|
