@@ -1,5 +1,5 @@
 ## Código feito ussndo o ArduinoIDE
-
+```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>   // precisa ser a versao 7 (usa JsonDocument sem tamanho)
@@ -551,3 +551,4 @@ void loop() {
   atualizarControle(agora);
   publicarStatus();
 }
+``
