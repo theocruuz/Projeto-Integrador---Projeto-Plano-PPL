@@ -7,9 +7,13 @@ Professor Técnico: Arlindo Ricarte
 ## Integrantes e áreas de atuação
 
 | Leonardo | Piloto e calibração | Testes de dirigibilidade, calibração e operação |
+
 | Luís Fernando e Beatriz | Chassi, direção, transmissão e montagem |
+
 | Thayne | Projeto e documentação | Arquitetura, desenhos, organização da documentação |
+
 | Théo | Eletrônica e integração elétrica | Alimentação, drivers, motores, sensores e conexões |
+
 | Mayra | Software e controle | Comunicação, controle, sensores e automação |
 
 # Soluções encontradas
