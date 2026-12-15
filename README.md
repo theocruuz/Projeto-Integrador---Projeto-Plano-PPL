@@ -185,7 +185,7 @@ O registro semanal de atividades está disponível em:
 
 ### Documentos disponíveis
 
-- Arquitetura geral: [Acessar documentação](./docs/tutoriais/)____________________
+- Arquitetura geral: [mecanica.md](./docs/mecanica.md/)____________________
 - Projeto mecânico: ____________________
 - Diagrama elétrico: ____________________
 - Documentação do software: ____________________
