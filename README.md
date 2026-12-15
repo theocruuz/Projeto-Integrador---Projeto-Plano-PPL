@@ -188,7 +188,7 @@ O registro semanal de atividades está disponível em:
 - Arquitetura geral: [mecanica.md](./docs/mecanica.md/)____________________
 - Projeto mecânico: ____________________
 - Diagrama elétrico: ____________________
-- Documentação do software: [software.md](/docs/software.md/)____________________
+- Documentação do software: [software.md](/docs/software/software.md)____________________
 - Lista de materiais: ESP 32, Ponte H, Baterias, Chassi, Celular.____________________
 - Registros de testes:____________________
 
