@@ -1,4 +1,18 @@
 ## Código feito usando o ArduinoIDE
+
+## Funcionamento do Software
+
+O firmware do **ESP32** controla o carrinho em tempo real via **Wi-Fi e protocolo MQTT**, recebendo os comandos de volante e pedais (Logitech G29) enviados pelo **Node-RED**.
+
+### Principais Etapas
+
+* **Comunicação e Telemetria:** Conecta-se à rede local (`projetoIntegrador`), lê o tópico `dados_volante` filtrando apenas os pacotes da equipe (`car_id = 13`) via `ArduinoJson` e envia dados de status para `carro13/status`.
+* **Acionamento dos Motores (Ponte H L298N):**
+  * **Tração (Motor Traseiro):** `IN1 = 21`, `IN2 = 22` e `ENA = 23` (PWM).
+  * **Direção (Motor Dianteiro):** `IN3 = 25`, `IN4 = 26` e `ENB = 27` (PWM).
+* **Controle Suavizado (100 Hz):** Aplica zona morta, histerese e curvas exponenciais para evitar tremidas na direção e trancos na arrancada, além de habilitar a marcha à ré pelo pedal de freio após a parada do carrinho.
+* **Segurança (*Failsafe*):** Desliga os motores automaticamente se a conexão MQTT cair ou se o ESP32 ficar mais de **500 ms** sem receber comandos.
+*
 ```cpp
 #include <WiFi.h>
 #include <PubSubClient.h>
