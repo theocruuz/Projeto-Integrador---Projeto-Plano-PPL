@@ -25,39 +25,37 @@ Professor Técnico: Arlindo Ricarte
 ## 1. Objetivo do projeto
 
 Desenvolver um veículo terrestre em pequena escala para participação na Competição de Carrinhos do Projeto Integrador. O veículo deverá percorrer a pista definida pela organização, respeitando os requisitos do regulamento e utilizando a interface de controle disponibilizada.
-## 2. Conceito da solução
+## 2. Soluções encontradas
 
-Descrever, de forma objetiva, a solução escolhida pela equipe.
-
-Exemplo:
+## 2. Soluções encontradas
 
 - arquitetura de tração: diferencial com dois motores;
-- direção: volante disponibilizado pelos orientadores.___________________;
-- controlador principal: ____________________;
-- driver de motores: ____________________;
-- câmera embarcada: celular____________________;
-- estratégia de alimentação: ____________________;
-- sensores adicionais, se houver: ____________________;
-- recursos de automação, se houver: ____________________.
+- direção: controle remoto via volante (disponibilizado pelos orientadores) e acionamento por motor DC dedicado na direção dianteira;
+- controlador principal: ESP32 DevKit V1 (microcontrolador com Wi-Fi integrado);
+- driver de motores: Ponte H L298N (controle de sentido e velocidade via PWM);
+- câmera embarcada: smartphone (celular) acoplado ao chassi para transmissão de vídeo em tempo real (FPV);
+- estratégia de alimentação: duas baterias independentes acopladas no carro (uma dedicada à potência dos motores e outra para a lógica do ESP32);
+- recursos de automação, se houver: comunicação em tempo real via Wi-Fi/MQTT (Node-RED), filtragem de comandos por suavização exponencial, zonas mortas, histerese, lógica de freio/ré e failsafe de segurança (parada automática dos motores após 500 ms sem sinal).
+
 
 ---
 
 ## 3. Arquitetura geral
 
-
+O sistema opera em malha fechada remota: os comandos de aceleração, travagem e esterçamento gerados no volante Logitech G29 são enviados via Node-RED para um broker MQTT na rede Wi-Fi (`projetoIntegrador`). O ESP32 embarcado no veículo subscreve o tópico `dados_volante`, filtra os pacotes destinados ao seu identificador e converte os valores em sinais PWM e digitais para o driver Ponte H L298N acionar os motores de tração e direção, enquanto um celular acoplado transmite a visão em primeira pessoa (FPV) para o piloto.
 
 ### Subsistemas
 
-- **Mecânica:** Chassi terceirizado.
-- **Eletrônica:** Circuito PWM.
-- **Software:** Código integrado no ESP.
-- **Comunicação:** via Wifi.
-- **Alimentação:** Baterias.
+- **Mecânica:** Chassi de veículo RC adaptado, equipado com motor DC traseiro acoplado a diferencial mecânico para tração, mecanismo de direção dianteira acionado por motor DC dedicado e suporte estrutural para fixação das placas, baterias e celular.
+- **Eletrônica:** Microcontrolador ESP32 Dev Module interligado ao driver Ponte H dupla L298N, controlando o sentido de rotação (pinos digitais `IN1` a `IN4`) e a potência/velocidade via PWM (`ENA` e `ENB`) dos dois motores DC, com malha de terra (`GND`) unificada.
+- **Software:** Firmware em C++ no ESP32 com loop de controle a 100 Hz, decodificação JSON (`ArduinoJson v7`), suavização exponencial de comandos, zonas mortas, histerese, lógica de frenagem/marcha-atrás e *failsafe* de segurança (parada automática após 500 ms sem sinal).
+- **Comunicação:** Conexão sem fios via Wi-Fi utilizando o protocolo MQTT (integrado ao Node-RED) para receção dos dados de telemetria e controle do volante G29 em tempo real, somada à transmissão de vídeo FPV pelo smartphone embarcado.
+- **Alimentação:** Arquitetura com duas baterias independentes: uma dedicada exclusivamente ao estágio de potência dos motores (pino `VS` da L298N) e outra para alimentação da lógica de controle (`VSS` da L298N e pino `5V` do ESP32), evitando quedas de tensão e reinicializações.
 
 ---
 
 ## 4. Estado atual do desenvolvimento
-Carro andando de forma independente via Bluetooth.
+Protótipo montado e funcional, com esquema elétrico de alimentação dupla validado, controle remoto operacional via Wi-Fi/MQTT pelo volante e testes de pista concluídos.
 
 ### Concluído
 
@@ -185,33 +183,38 @@ O registro semanal de atividades está disponível em:
 
 ### Documentos disponíveis
 
-- Arquitetura geral: [mecanica.md](./docs/mecanica.md/)____________________
-- Projeto mecânico: ____________________
-- Diagrama elétrico: [eletronica.md](/docs/eletronica/eletronica.md)____________________
-- Documentação do software: [software.md](/docs/software/software.md)____________________
-- Lista de materiais: ESP 32, Ponte H, Baterias, Chassi, Celular.____________________
-- Registros de testes:[testes.md](/docs/testes/testes.md)____________________
+- Arquitetura geral: [mecanica.md](./docs/mecanica.md/)
+- Projeto mecânico: [mecanica.md](./docs/mecanica.md/)
+- Diagrama elétrico: [eletronica.md](/docs/eletronica/eletronica.md)
+- Documentação do software: [software.md](/docs/software/software.md)
+- Lista de materiais: [Secção 7 — Materiais e componentes](#7-materiais-e-componentes)
+- Registros de testes: [testes.md](/docs/testes/testes.md)
 
 ---
 
 ## 7. Materiais e componentes
 
-ESP 32
-Ponte H
-Baterias.
-Chassi.
-Celular.
-
+- **Microcontrolador:** ESP32 DevKit V1 (com Wi-Fi integrado).
+- **Driver de motores:** Ponte H dupla L298N.
+- **Atuadores:** 2 motores DC (1 motor traseiro com diferencial para tração e 1 motor dianteiro para direção).
+- **Alimentação:** 2 baterias independentes (uma dedicada à potência dos motores no pino `VS` e outra para a lógica do ESP32 e `VSS`).
+- **Estrutura:** Chassi de veículo RC adaptado com suportes internos.
+- **Vídeo embarcado:** Telemóvel acoplado ao chassi para transmissão FPV.
+- **Conexões:** Cabos jumper, conectores e placa de distribuição de terra (`GND`).
 
 ---
 
 ## 8. Comunicação com a organização
 
-Via WI-FI com um volante de console disponibilizado pela organização
+A comunicação entre o posto de pilotagem da organização e o veículo é feita via **Wi-Fi** (`projetoIntegrador`) utilizando o protocolo **MQTT** integrado ao **Node-RED**. Os comandos do volante **Logitech G29** (esterçamento, acelerador e travão) são publicados no tópico `dados_volante` e filtrados no ESP32 pelo identificador do veículo (`CAR_ID_ESPERADO = 13`), enquanto o telemóvel embarcado envia o vídeo em tempo real para o piloto.
+
+---
 
 ## 9. Testes realizados
 
-# Registro de Testes do Projeto
+### Registro de Testes do Projeto
+
+Abaixo está o cronograma de validação dos componentes e integração do sistema:
 
 Abaixo está o cronograma de validação dos componentes eletrônicos, comunicação e integração geral do carrinho.
 
