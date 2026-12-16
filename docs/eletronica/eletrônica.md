@@ -15,4 +15,5 @@ O sistema elétrico do carrinho é dividido em duas etapas principais: **control
 
 ### Esquema de Ligação
 
-<img width="1200" height="1222" alt="image" src="https://github.com/user-attachments/assets/0105e20d-ad76-4dd2-83cb-ff6da8dd14d9" />
+<img width="2338" height="1655" alt="Schematic_Carrinho-PPL_2026-12-15" src="https://github.com/user-attachments/assets/5dc15463-d1cf-483d-acbc-734cb8437f72" />
+
