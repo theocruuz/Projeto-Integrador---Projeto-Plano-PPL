@@ -172,12 +172,6 @@ Treino Final
 
 # Em andamento
 
-O registro semanal de atividades está disponível em:
-
-[`PROGRESSO.md`](PROGRESSO.md)
-
----
-
 ## 6. Documentação técnica
 
 
@@ -232,6 +226,8 @@ Abaixo está o cronograma de validação dos componentes eletrônicos, comunica�
  
 ---
 
-## 10. Observações
+## 10. Registros fotográficos
 
-Registrar aqui informações importantes que não se encaixem nas demais seções.
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/a1dc0321-7c43-4058-a54d-f2224c84bfbd" />
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/def830c4-3d08-4d8f-837c-bfc12e765bf9" />
+
