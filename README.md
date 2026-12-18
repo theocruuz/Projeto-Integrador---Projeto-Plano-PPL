@@ -232,6 +232,10 @@ Abaixo está o cronograma de validação dos componentes eletrônicos, comunica�
 <img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/def830c4-3d08-4d8f-837c-bfc12e765bf9" />
 <img width="960" height="1280" alt="image" src="https://github.com/user-attachments/assets/50375e53-174e-465f-91df-5c16d4aa401f" />
 <img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/c9c7180c-ac91-4ea9-84a5-deac7ac352e6" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/4871ccb1-bf4b-4e86-8d73-8ebb6035181d" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/97b245ad-faf7-46e2-a477-3663da3fb624" />
+
+
 
 
 
